@@ -1,6 +1,6 @@
 # Sistem Rekomendasi Scouting Pemain Sepak Bola (DGMM + KBF)
 
-Proposal Tugas Akhir, Raya Ramadha Fitroh, Sains Data, Telkom University.
+Tugas Akhir, Raya Ramadha Fitroh, Sains Data, Telkom University.
 
 ## Instalasi
 ```
