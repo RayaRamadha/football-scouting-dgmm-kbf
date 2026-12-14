@@ -1,0 +1,5 @@
+kelompok,k,klaster_akhir,silhouette,ARI_vs_posisi,terkecil_akhir,stabilitas_ARI (satu latih),stabilitas_ARI (best-of-3),tetangga_sama_klaster (kali acak),overlap@5 klaster vs semua
+Forward,6,6,-0.021,0.11,154,0.417,0.369,2.726,0.532
+Midfielder,8,8,-0.022,0.145,188,0.55,0.638,3.165,0.555
+Defender,6,6,0.011,0.215,144,0.637,0.621,2.725,0.661
+GK,6,5,-0.019,0.0,51,0.351,0.531,1.546,0.527

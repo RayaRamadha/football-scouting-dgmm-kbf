@@ -1,0 +1,13 @@
+kelompok,metode,klaster,silhouette,stabilitas_ARI,terkecil,ARI_vs_posisi,BIC
+Forward,DGMM,7.4,-0.021,0.417,120.6,0.093,152749.914
+Forward,GMM penuh,7.0,-0.023,0.656,267.2,0.078,158582.429
+Forward,K-Means,7.0,0.093,0.939,254.4,0.09,
+Midfielder,DGMM,8.6,-0.02,0.571,213.4,0.134,280606.706
+Midfielder,GMM penuh,9.0,-0.02,0.515,430.8,0.137,286714.642
+Midfielder,K-Means,9.0,0.086,0.909,485.4,0.15,
+Defender,DGMM,7.0,-0.005,0.652,295.6,0.216,260969.659
+Defender,GMM penuh,7.0,-0.009,0.799,562.4,0.18,262809.348
+Defender,K-Means,7.0,0.085,0.932,616.6,0.196,
+GK,DGMM,4.6,0.009,0.434,147.8,0.0,10399.257
+GK,GMM penuh,5.0,0.022,0.836,193.0,0.0,10133.737
+GK,K-Means,5.0,0.202,0.89,268.8,0.0,

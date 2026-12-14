@@ -1,0 +1,5 @@
+kelompok,overlap@5 (klaster vs semua),sim_top5_klaster,sim_top5_semua,selisih_sim
+Forward,0.517,0.737,0.779,0.042
+Midfielder,0.424,0.776,0.822,0.046
+Defender,0.598,0.787,0.813,0.026
+GK,0.554,0.911,0.944,0.033

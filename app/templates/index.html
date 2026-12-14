@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Scouting: DGMM + KBF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="shell">
+  <aside class="panel" aria-label="Search criteria">
+    <header class="panel-head"><h1>Player scouting</h1><p>Find players with a similar playing style</p></header>
+    <div class="panel-body">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Search for a target player" aria-label="Search target player">
+        <ul id="suggest" class="suggest" hidden></ul>
+      </div>
+      <div id="chosen" class="chosen empty">Select a target player to begin.</div>
+
+      <form id="form" class="criteria">
+        <label for="pos">Desired position</label>
+        <select id="pos" disabled>
+          {% for g, codes in positions.items() %}<optgroup label="{{ g }}">{% for c in codes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</optgroup>{% endfor %}
+        </select>
+        <small class="hint">Candidates come from the target's position group.</small>
+
+        <div class="row"><label for="age">Max age limit</label><output id="ageO">-</output></div>
+        <input id="age" type="range" min="16" max="42" step="1" value="25" disabled>
+
+        <div class="row"><label for="val">Max market value</label><output id="valO">-</output></div>
+        <input id="val" type="range" min="0.1" max="200" step="0.1" value="40" disabled>
+        <div class="ticks"><span>€0</span><span>€50M</span><span>€100M</span><span>€150M</span><span>€200M</span></div>
+
+        <label for="topn">Recommendation count</label>
+        <select id="topn">{% for n in cfg.top_n %}<option value="{{ n }}" {{ 'selected' if n == 5 }}>Top {{ n }}</option>{% endfor %}</select>
+
+        <label class="check"><input id="relax" type="checkbox" checked>
+          <span>Automatic KBF relaxation enabled<small>+10% value, +1 yr age per round</small></span></label>
+
+        <button id="go" class="primary" type="submit" disabled>Find recommendations</button>
+      </form>
+    </div>
+  </aside>
+
+  <section class="panel results" aria-live="polite">
+    <header class="panel-head"><h2 id="rtitle">Recommendations</h2><p id="rsub">Set the criteria on the left, then press Find recommendations.</p></header>
+    <div id="notice" class="notice" hidden></div>
+    <div id="track" class="track" tabindex="0"></div>
+    <footer class="nav">
+      <div id="dots" class="dots"></div>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button>
+      </div>
+    </footer>
+  </section>
+</main>
+<script>window.CFG = {{ cfg|tojson }};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
