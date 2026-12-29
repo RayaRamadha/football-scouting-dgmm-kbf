@@ -1,0 +1,4 @@
+mode,rata2_sim_top5,sebaran_skor_dalam_klaster (std),selisih_overall_top5 (rata2 mutlak)
+centered,0.809,0.398,2.393
+relative,0.753,0.335,4.212
+raw,0.996,0.006,4.306

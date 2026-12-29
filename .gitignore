@@ -1,0 +1,17 @@
+# Referensi paper lokal (tidak ikut di-push)
+paper/
+
+# Arsip zip lokal
+*.zip
+
+# Cache & environment Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS files
+Thumbs.db
+.DS_Store

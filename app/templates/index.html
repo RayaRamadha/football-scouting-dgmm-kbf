@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Rekomendasi Scouting Pemain Sepak Bola · DGMM + KBF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- SLIDE 1: INPUT / PENCARIAN & KRITERIA (GAYA PPT) -->
+<section id="inputSlide" class="ppt-stage input-slide" aria-label="Pencarian pemain dan kriteria">
+  <!-- Dekorasi pita merah khas PPT -->
+  <div class="ppt-left-pills" aria-hidden="true"><span></span><span></span><span></span></div>
+  <svg class="ppt-ribbon-tr" viewBox="0 0 420 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="ribGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a11621"/>
+        <stop offset="55%" stop-color="#cf2b36"/>
+        <stop offset="100%" stop-color="#f6e6e7" stop-opacity="0.25"/>
+      </linearGradient>
+    </defs>
+    <path d="M40,-10 C120,75 230,85 320,55 C380,35 420,55 430,90 L430,-10 Z" fill="url(#ribGrad1)" opacity="0.85"/>
+    <path d="M270,35 C330,15 395,25 430,55 L430,145 C375,115 315,120 270,135 Z" fill="#b51f29" opacity="0.92"/>
+  </svg>
+  <svg class="ppt-ribbon-br" viewBox="0 0 520 260" aria-hidden="true">
+    <defs>
+      <linearGradient id="ribGrad2" x1="10%" y1="100%" x2="90%" y2="0%">
+        <stop offset="0%" stop-color="#9c141f"/>
+        <stop offset="60%" stop-color="#c92733"/>
+        <stop offset="100%" stop-color="#f5e1e2" stop-opacity="0.35"/>
+      </linearGradient>
+    </defs>
+    <path d="M60,260 C110,165 210,160 280,190 C360,225 430,145 530,120 L530,260 Z" fill="url(#ribGrad2)" opacity="0.88"/>
+    <path d="M220,260 C220,175 300,155 375,168 C430,178 485,145 530,115 L530,205 C455,220 390,260 320,260 Z" fill="#b51f29" opacity="0.78"/>
+  </svg>
+
+  <div class="input-canvas">
+    <header class="ppt-header">
+      <div class="ppt-eyebrow">SISTEM REKOMENDASI · DGMM &amp; KNOWLEDGE-BASED FILTERING</div>
+      <h1>SCOUTING PEMAIN SEPAK BOLA</h1>
+      <p>Cari pemain pengganti dengan gaya bermain serupa dari 18.405 pemain dataset FC 26 secara objektif.</p>
+    </header>
+
+    <div class="input-grid">
+      <!-- Kartu Kiri: Pilih Pemain Target -->
+      <article class="ppt-card">
+        <div class="ppt-card-head">
+          <span class="ppt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <div>
+            <h2>1. Pemain Target</h2>
+            <p>Cari pemain yang ingin dicari penggantinya</p>
+          </div>
+        </div>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="Ketik nama pemain (mis. Gordon, Mbappé, Pedri)..." aria-label="Cari pemain target">
+          <ul id="suggest" class="suggest" hidden></ul>
+        </div>
+
+        <div class="quick-picks" aria-label="Contoh pemain target">
+          <span class="qp-label">Contoh cepat:</span>
+          <button type="button" class="qp-chip" data-query="Gordon">A. Gordon</button>
+          <button type="button" class="qp-chip" data-query="Mbappe">K. Mbappé</button>
+          <button type="button" class="qp-chip" data-query="Pedri">Pedri</button>
+          <button type="button" class="qp-chip" data-query="Rodri">Rodri</button>
+          <button type="button" class="qp-chip" data-query="van Dijk">V. van Dijk</button>
+          <button type="button" class="qp-chip" data-query="Courtois">T. Courtois</button>
+        </div>
+
+        <div id="chosen" class="chosen empty">
+          <div class="chosen-placeholder">
+            <strong>Belum ada pemain target dipilih</strong>
+            <span>Ketik minimal 2 huruf pada kolom pencarian atau klik salah satu contoh cepat di atas.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kartu Kanan: Kriteria Manajerial (KBF) -->
+      <article class="ppt-card">
+        <div class="ppt-card-head">
+          <span class="ppt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg>
+          </span>
+          <div>
+            <h2>2. Kriteria Manajerial (KBF)</h2>
+            <p>Batasan posisi, usia, dan nilai pasar kandidat</p>
+          </div>
+        </div>
+
+        <form id="form" class="criteria">
+          <div class="field">
+            <label for="pos">Posisi yang diinginkan</label>
+            <select id="pos" disabled>
+              {% for g, codes in positions.items() %}<optgroup label="{{ g }}">{% for c in codes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</optgroup>{% endfor %}
+            </select>
+            <small class="hint">Kandidat diambil dari kelompok posisi yang sama dengan target.</small>
+          </div>
+
+          <div class="field">
+            <div class="row"><label for="age">Batas usia maksimal</label><output id="ageO">-</output></div>
+            <input id="age" type="range" min="16" max="42" step="1" value="25" disabled>
+          </div>
+
+          <div class="field">
+            <div class="row"><label for="val">Batas nilai pasar maksimal</label><output id="valO">-</output></div>
+            <input id="val" type="range" min="0.1" max="200" step="0.1" value="40" disabled>
+            <div class="ticks"><span>€0</span><span>€50M</span><span>€100M</span><span>€150M</span><span>€200M</span></div>
+          </div>
+
+          <div class="field-inline">
+            <div class="field">
+              <label for="topn">Jumlah rekomendasi</label>
+              <select id="topn">{% for n in cfg.top_n %}<option value="{{ n }}" {{ 'selected' if n == 5 }}>Top {{ n }}</option>{% endfor %}</select>
+            </div>
+            <label class="check" for="relax">
+              <input id="relax" type="checkbox" checked>
+              <span><strong>Relaksasi KBF otomatis</strong><small>+10% nilai, +1 thn usia per ronde</small></span>
+            </label>
+          </div>
+
+          <div id="inputNotice" class="input-notice" hidden></div>
+
+          <button id="go" class="primary" type="submit" disabled>
+            <span class="btn-label">Tampilkan Rekomendasi</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2+: OUTPUT PRESENTASI (SESUAI GAMBAR CONTOH, TANPA LOGO KLUB) -->
+<section id="outputDeck" class="ppt-stage output-deck" hidden aria-live="polite" aria-label="Slide hasil rekomendasi">
+  <nav class="pill-bar" aria-label="Ringkasan kriteria dan navigasi">
+    <button id="backBtn" class="pill pill-action" type="button">← Cari ulang</button>
+    <span id="pillPos" class="pill"></span>
+    <span id="pillAge" class="pill"></span>
+    <span id="pillVal" class="pill"></span>
+    <span id="pillCount" class="pill"></span>
+    <span id="pillRelax" class="pill pill-relax" hidden></span>
+  </nav>
+
+  <div id="track" class="slide-track" tabindex="0"></div>
+
+  <button id="prev" class="slide-arrow prev" type="button" aria-label="Slide sebelumnya">‹</button>
+  <button id="next" class="slide-arrow next" type="button" aria-label="Slide berikutnya">›</button>
+
+  <div id="dots" class="slide-dots" role="tablist" aria-label="Navigasi slide"></div>
+</section>
+
+<script>window.CFG = {{ cfg|tojson }};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

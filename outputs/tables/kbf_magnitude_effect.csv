@@ -1,0 +1,13 @@
+kelompok,skenario,skor_kosinus_top1,selisih_overall_rata2,kandidat_lebih_lemah_>10,kueri_tanpa_hasil
+Forward,A: Kosinus saja (semua),0.8471773614020839,2.8689999999999998,0.002,0
+Forward,B: Klaster tanpa KBF,0.8329549738318395,2.843,0.001,0
+Forward,C: Klaster + KBF (bawaan),0.79660875095269,2.4835000000000003,0.0030000000000000005,0
+Midfielder,A: Kosinus saja (semua),0.8828892617723243,2.98,0.002,0
+Midfielder,B: Klaster tanpa KBF,0.8696124754176142,2.9479999999999995,0.0,0
+Midfielder,C: Klaster + KBF (bawaan),0.8329385272227339,2.4687499999999996,0.0,0
+Defender,A: Kosinus saja (semua),0.8691530955604558,2.31,0.001,0
+Defender,B: Klaster tanpa KBF,0.8576472787026055,2.435,0.001,0
+Defender,C: Klaster + KBF (bawaan),0.8232966223565841,2.2535,0.0030000000000000005,0
+GK,A: Kosinus saja (semua),0.9809218301481402,2.633,0.005,0
+GK,B: Klaster tanpa KBF,0.9686185373552388,2.514,0.004,0
+GK,C: Klaster + KBF (bawaan),0.9448277114366914,2.365,0.013000000000000003,0
